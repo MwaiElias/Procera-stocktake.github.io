@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Management | Nairobi Distillers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 2px solid #444;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+    h2 {
+      border-left: 4px solid white;
+      padding-left: 10px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    input, select, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      width: 100%;
+    }
+    input, select {
+      background: #222;
+      color: #fff;
+    }
+    button {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      grid-column: span 2;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #333;
+      text-align: left;
+    }
+    th {
+      background: #222;
+    }
+      @media (max-width: 600px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        grid-column: span 1;
+      }
+
+      .container {
+        margin: 20px;
+        padding: 15px;
+      }
+
+      header {
+        font-size: 22px;
+        padding: 15px;
+      }
+
+      table, th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Nairobi Distillers | Stock Management System</header>
+
+  <div class="container">
+    <h2>Add / Remove Stock</h2>
+    <form id="stockForm">
+      <input type="text" id="itemName" placeholder="Item Name" required />
+      <input type="number" id="quantity" placeholder="Quantity" required />
+      <input type="text" id="person" placeholder="Person Taking Item" required />
+      <input type="text" id="purpose" placeholder="Purpose of Item" required />
+
+      <select id="action" required>
+        <option value="add">Add to Stock</option>
+        <option value="remove">Remove from Stock</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <h2>Stock Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Action</th>
+          <th>Person</th>
+          <th>Purpose</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('stockForm');
+    const recordsTable = document.getElementById('records');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const item = document.getElementById('itemName').value;
+      const qty = document.getElementById('quantity').value;
+      const person = document.getElementById('person').value;
+      const purpose = document.getElementById('purpose').value;
+      const action = document.getElementById('action').value;
+      const time = new Date().toLocaleString();
+
+      const row = `<tr>
+        <td>${item}</td>
+        <td>${qty}</td>
+        <td>${action}</td>
+        <td>${person}</td>
+        <td>${purpose}</td>
+        <td>${time}</td>
+      </tr>`;
+
+      recordsTable.innerHTML += row;
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
